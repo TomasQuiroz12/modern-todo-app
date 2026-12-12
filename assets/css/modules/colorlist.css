@@ -1,0 +1,16 @@
+:root { 
+    --bg-color: #121212;
+    --todo-bg-color: #222222;
+    --todo-bg-color-form: #3b3b3b;
+    --todo-bg-color-outline: #3b82f6;
+    --text-color: #F4F4F4;
+    --text-color-grey: #f4f4f49a;
+    --blue-btn-color: #3b82f6;
+    --green-btn-color: #00e676;
+    --priority-red: #F00000;
+    --priority-yellow: #FFC917;
+
+    --green-btn-bg: #00e67715;
+    --yellow-btn-bg: #ffc91715;
+    --red-btn-bg: #f0000015;
+}

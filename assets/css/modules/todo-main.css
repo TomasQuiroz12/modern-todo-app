@@ -1,0 +1,58 @@
+.todo-main{
+    margin-top: 100px;
+    max-width: 70%;
+    min-width: 350px;
+    width: 100%;
+    height: auto;
+    background-color: var(--todo-bg-color);
+    border-radius: 50px;
+    padding: 20px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.todo-header{
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.todo-header div{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-task-btn{
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+    border: none;
+    background-color: var(--blue-btn-color);
+    font-size: 32px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.todo-text{
+    font-size: 32px;
+}
+
+.todo-header svg{
+    cursor: pointer;
+}
+
+.todo-subtitle{
+    padding-left: 20px;
+    margin-top: 30px;
+    font-size: 24px;
+    width: 100%;
+}
