@@ -12,6 +12,10 @@ const form = document.querySelector('.task-form');
 const taskContainer = document.querySelector('.todo-tasks-container');
 const emptyText = document.querySelector('.empty');
 
+// Array de tasks
+const tasksArray = [];
+window.tasksArray = tasksArray; // TEMPORAL ENTORNO DE DESARROLLO, BORRAR UNA VEZ FINALIZADO
+
 startEvents();
 
 function startEvents(){
@@ -34,13 +38,14 @@ function startEvents(){
         });
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', (e) => { // Al hacer clic en submit, lee los datos, crea la task y la agrega al DOM.
         e.preventDefault();
         const newTask = getFormData(e.currentTarget);
         emptyText.classList.add('active');
 
         const taskCard = createTask(newTask);
         taskContainer.appendChild(taskCard);
+        tasksArray.push(newTask);
     });
 }
 
@@ -121,8 +126,7 @@ function selectPriority(target){
     target.classList.add('active');
 }
 
-function getFormData(target){
-    // Crear un objeto con datos del form
+function getFormData(target){ // Obtiene los datos ingresados por el usuario en el form donde se crea una nueva tarea.
     const formData = new FormData(target);
     
     const title = formData.get('title');
@@ -137,11 +141,17 @@ function getFormData(target){
     }else{
         selectedPriority = "high";
     }
+
+    // VERIFICAR ID ---
+
+    // ----------------
     
     const taskCreated = {
         title: title,
         description: description,
         priority: selectedPriority,
+        completed: false,
+        id: generateID(),
     }
 
     target.reset();
@@ -149,4 +159,18 @@ function getFormData(target){
 
     return taskCreated;
     
+}
+
+function generateID(){
+    let lastElement;
+    let id;
+
+    if(tasksArray.length === 0){
+        id = 1;
+    }else{
+        lastElement = tasksArray[tasksArray.length - 1];
+        id = lastElement.id + 1;
+    }
+
+    return id;
 }
